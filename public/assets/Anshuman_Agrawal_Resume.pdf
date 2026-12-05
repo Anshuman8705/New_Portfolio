@@ -149,7 +149,7 @@ endobj
 endobj
 13 0 obj
 <<
-/Length 9920
+/Length 9964
 >>
 stream
 1 0 0 1 0 0 cm
@@ -471,9 +471,9 @@ BT
 1 0 0 1 0 20.1 Tm
 /F3+0 10.7 Tf
 15.4 TL
-(Built a React\057TypeScript and FastAPI tool that ranks related VS Code issues using PostgreSQL full\055text) Tj
+(Built a React\057TypeScript and FastAPI tool that searches any public GitHub repository) Tj
 T*
-(search and local MiniLM embeddings\056) Tj
+(without signing in and shows possible duplicates with supporting evidence\056) Tj
 T*
 ET
 Q
@@ -494,9 +494,9 @@ BT
 1 0 0 1 0 20.1 Tm
 /F3+0 10.7 Tf
 15.4 TL
-(Before evidence filtering\054 hybrid search ranked the original in the top three for 48 of 60 held\055out duplicate) Tj
+(On a VS Code benchmark\054 hybrid search ranked the original in the top three for 48 of 60) Tj
 T*
-(reports using titles alone\056) Tj
+(held\055out duplicate reports using only titles\054 before evidence filtering\056) Tj
 T*
 ET
 Q
@@ -1203,17 +1203,17 @@ xref
 0000001944 00000 n 
 0000002154 00000 n 
 0000002354 00000 n 
-0000012327 00000 n 
-0000012386 00000 n 
-0000012494 00000 n 
-0000013628 00000 n 
-0000013883 00000 n 
-0000043544 00000 n 
-0000044294 00000 n 
-0000045385 00000 n 
-0000045628 00000 n 
-0000083354 00000 n 
-0000084099 00000 n 
+0000012371 00000 n 
+0000012430 00000 n 
+0000012538 00000 n 
+0000013672 00000 n 
+0000013927 00000 n 
+0000043588 00000 n 
+0000044338 00000 n 
+0000045429 00000 n 
+0000045672 00000 n 
+0000083398 00000 n 
+0000084143 00000 n 
 trailer
 <<
 /Size 25
@@ -1222,5 +1222,5 @@ trailer
 /ID [ <45e292976b5da19a1f9486576de11f7e> <45e292976b5da19a1f9486576de11f7e> ]
 >>
 startxref
-84456
+84500
 %%EOF

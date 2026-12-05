@@ -515,11 +515,11 @@ export const projects = [
     "title": "GitHub Issue Search & Duplicate Finder",
     "role": "Personal project · search and full-stack development",
     "featured": true,
-    "body": "Checks draft bug reports against existing VS Code issues and shows up to three possible duplicates with evidence for each match.",
+    "body": "Searches any public GitHub repository without signing in and shows up to three possible duplicates with supporting evidence.",
     "details": [
       {
-        "heading": "Ranking related issues",
-        "body": "A FastAPI backend combines PostgreSQL full-text search with local MiniLM embeddings. The React and TypeScript interface shows the draft beside each suggested issue and highlights shared phrases and identifiers."
+        "heading": "Searching and comparing issues",
+        "body": "Paste a repository URL or enter owner/repo. FastAPI queries GitHub for related open and closed issues, and the React and TypeScript interface highlights shared phrases and identifiers alongside the draft."
       },
       {
         "heading": "Evaluating duplicate retrieval",
@@ -534,10 +534,10 @@ export const projects = [
     "categoryId": "web",
     "year": "2026",
     "overviewLabel": "Duplicate search workflow",
-    "overview": ["Draft bug report", "Hybrid ranking", "Compare match evidence"],
-    "overviewNote": "Searches indexed issues from microsoft/vscode",
+    "overview": ["Public repo and draft title", "Search repository", "Compare match evidence"],
+    "overviewNote": "Public GitHub repositories supported without signing in",
     "problem": "Help contributors find an existing issue before filing a duplicate report.",
-    "boundary": "The index covers VS Code issues. Suggested matches are candidates for review.",
+    "boundary": "Live search covers public repositories with GitHub Issues enabled. The benchmark below used a separate VS Code index. Review suggested matches before filing.",
     "evidence": {
       "value": "48 of 60",
       "label": "known originals in the top three",
