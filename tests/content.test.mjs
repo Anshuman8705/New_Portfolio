@@ -9,7 +9,7 @@ import { validateMessage } from '../src/form.mjs';
 import { escapeHtml,safeJson,homePage,caseStudy,certificatePage,layout,projectsPage,learningPage,experiencePage } from '../src/templates.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const valid={name:'Anshuman Agrawal',email:'test@example.com',message:'A project enquiry.'};
-test('All six projects have unique stable IDs and real source links',()=>{assert.equal(projects.length,6);assert.equal(new Set(projects.map(p=>p.id)).size,6);projects.forEach(p=>{assert.match(p.repo,/^https:\/\/github\.com\/Anshuman8705\//);assert.equal(p.href,`/projects/${p.id}/`);});});
+test('Projects have unique stable IDs and real source links',()=>{assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);projects.forEach(p=>{assert.match(p.repo,/^https:\/\/github\.com\/Anshuman8705\//);assert.equal(p.href,`/projects/${p.id}/`);});});
 test('Fifteen supported credentials are represented, not an invented Fab Lab certificate',()=>{assert.equal(certificates.length,15);assert.equal(new Set(certificates.map(c=>c.id)).size,15);assert.equal(certificates.some(c=>c.id==='fablab'),false);});
 test('All certificate files and previews are present',()=>{certificates.forEach(c=>{for(const f of [c.document,c.preview,c.thumbnail,c.originalDocument].filter(Boolean))assert.ok(existsSync(join(root,'public',f)),f);});});
 test('Source documents are byte-identical to the supplied originals',()=>{const records=JSON.parse(readFileSync(join(root,'docs/source-manifest.json')));assert.equal(records.length,13);for(const record of records){const actual=createHash('sha256').update(readFileSync(join(root,record.path))).digest('hex');assert.equal(actual,record.sha256,record.sourceFilename);}});
@@ -50,9 +50,15 @@ test('Contact details match the GitHub profile',()=>{
 });
 
 
-test('Home features three projects while archive retains all six',()=>{
- assert.equal((homePage().match(/data-project-category=/g)||[]).length,3);
- assert.equal((projectsPage().match(/data-project-category=/g)||[]).length,6);
+test('Home features selected projects while the archive retains all projects',()=>{
+ assert.equal((homePage().match(/data-project-category=/g)||[]).length,projects.filter(p=>p.featured).length);
+ assert.equal((projectsPage().match(/data-project-category=/g)||[]).length,projects.length);
+ const issueSearch=projects.find(p=>p.id==='github-issue-search');
+ assert.ok(issueSearch.featured);
+ assert.ok(homePage().includes(issueSearch.href));
+ assert.ok(projectsPage().includes(issueSearch.href));
+ assert.ok(caseStudy(issueSearch).includes(issueSearch.demo));
+ assert.ok(caseStudy(issueSearch).includes(issueSearch.repo));
  for(const page of [projectsPage(),learningPage()]) assert.equal((page.match(/<h1[ >]/g)||[]).length,1);
 });
 test('Screenshot tours preserve source links and do not advertise a broken Expense demo',()=>{

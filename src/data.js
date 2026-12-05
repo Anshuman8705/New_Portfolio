@@ -2,7 +2,7 @@
 export const about = [
   {
     "group": "Education",
-    "items": "B.E. Information Technology, Shri Sant Gajanan Maharaj College of Engineering, Shegaon. September 2024 to July 2028. CGPA 8.57 across the first three semesters."
+    "items": "B.E. Information Technology, Shri Sant Gajanan Maharaj College of Engineering, Shegaon. September 2024 to July 2028. CGPA 8.45/10 across the first four semesters."
   },
   {
     "group": "Outside the screen",
@@ -510,6 +510,41 @@ export const projectVideos = [
 ];
 
 export const projects = [
+  {
+    "id": "github-issue-search",
+    "title": "GitHub Issue Search & Duplicate Finder",
+    "role": "Personal project · search and full-stack development",
+    "featured": true,
+    "body": "Checks draft bug reports against existing VS Code issues and shows up to three possible duplicates with evidence for each match.",
+    "details": [
+      {
+        "heading": "Ranking related issues",
+        "body": "A FastAPI backend combines PostgreSQL full-text search with local MiniLM embeddings. The React and TypeScript interface shows the draft beside each suggested issue and highlights shared phrases and identifiers."
+      },
+      {
+        "heading": "Evaluating duplicate retrieval",
+        "body": "On a frozen, title-only VS Code benchmark, hybrid search ranked the known original in the top three for 48 of 60 duplicate reports before evidence filtering. The filter reduced suggestions on 20 authored no-match drafts from 20 to 2, while reducing top-three recall to 38 of 60."
+      }
+    ],
+    "tags": ["React", "TypeScript", "FastAPI", "PostgreSQL", "MiniLM"],
+    "repo": "https://github.com/Anshuman8705/Github_issue_search",
+    "demo": "https://github-issue-search-eight.vercel.app/",
+    "href": "/projects/github-issue-search/",
+    "category": "Full-stack",
+    "categoryId": "web",
+    "year": "2026",
+    "overviewLabel": "Duplicate search workflow",
+    "overview": ["Draft bug report", "Hybrid ranking", "Compare match evidence"],
+    "overviewNote": "Searches indexed issues from microsoft/vscode",
+    "problem": "Help contributors find an existing issue before filing a duplicate report.",
+    "boundary": "The index covers VS Code issues. Suggested matches are candidates for review.",
+    "evidence": {
+      "value": "48 of 60",
+      "label": "known originals in the top three",
+      "detail": "Repository-reported hybrid search result on title-only held-out drafts, measured before evidence filtering.",
+      "url": "https://github.com/Anshuman8705/Github_issue_search/blob/main/evaluation/heldout_benchmark.json"
+    }
+  },
   {
     "id": "dermai",
     "title": "DermAI Monitor",

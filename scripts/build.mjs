@@ -33,7 +33,7 @@ for(const p of projects){
 }
 const versionImages=html=>{for(const [original,versioned] of imageUrls)html=html.replaceAll(original,versioned);return html;};
 const pages=[{path:'/',filename:'index.html',home:true,body:homePage()},
- {path:'/projects/',filename:'projects/index.html',body:projectsPage(),title:'Projects & walkthroughs — Anshuman Agrawal',description:'Explore six projects by Anshuman Agrawal: machine learning, .NET, commerce and learning tools, with source code, screenshots and walkthroughs.'},
+ {path:'/projects/',filename:'projects/index.html',body:projectsPage(),title:'Projects & walkthroughs — Anshuman Agrawal',description:'Explore projects by Anshuman Agrawal in machine learning, search and full-stack development, with source code and walkthroughs.'},
  {path:'/learning/',filename:'learning/index.html',body:learningPage(),title:'Fab Lab & learning — Anshuman Agrawal',description:'Explore Anshuman Agrawal’s eight Digital Fablab modules, hardware prototypes and hands-on learning in software, electronics and fabrication.'},
  {path:'/experience/',filename:'experience/index.html',body:experiencePage(),title:'Experience & leadership — Anshuman Agrawal',description:'Anshuman Agrawal’s internships, mentoring and technical leadership in machine learning, software development and robotics.'},
  ...projects.map(p=>({path:p.href,filename:`projects/${p.id}/index.html`,body:caseStudy(p),title:`${p.title} — Anshuman Agrawal`,description:p.body})),
